@@ -225,14 +225,12 @@ export const Header = ({
           }}
           className="pointer-events-none lg:col-span-5"
         >
-          <div className="rounded-sm border border-[var(--s-line)] bg-[var(--s-card)] p-2.5 shadow-sm">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-xs bg-[#e6dbc5]">
-              <img
-                src="/images/salon/hero-feature.jpg"
-                alt="BAHA Unisex Salon reception desk with brand emblem and certification wall"
-                className="h-full w-full object-cover"
-              />
-            </div>
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#e6dbc5] shadow-2xl shadow-[#16150f]/25">
+            <img
+              src="/images/salon/hero-feature.jpg"
+              alt="BAHA Unisex Salon reception desk with brand emblem and certification wall"
+              className="h-full w-full object-cover"
+            />
           </div>
         </motion.div>
       </div>

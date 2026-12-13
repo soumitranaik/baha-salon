@@ -14,34 +14,34 @@ const ROW_ONE_TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t1",
     quote:
-      "The first salon I have visited where the consultation actually shapes the cut. Six weeks later, my hair still falls into place without fighting it.",
-    author: "Claire M.",
-    initials: "CM",
-    service: "Architectural Cut & Blow-Dry",
+      "Had a wonderful experience at the salon! I got a facial, waxing, and skincare service, and everything was done with so much care and attention to detail. A special thanks to Ms. Shyamala and Ms. Nithya for their professionalism, patience, and warm service.",
+    author: "Sushmitha G",
+    initials: "SG",
+    service: "5.0 ★ · Facial & Skincare · Google Review",
   },
   {
     id: "t2",
     quote:
-      "Calm, punctual, and deeply professional. No loud music, no rushed upselling—just thoughtful colour work that looks completely natural in daylight.",
-    author: "Rohan S.",
-    initials: "RS",
-    service: "Bespoke Dimensional Balayage",
+      "Had a great experience! Mohit did an amazing job with both the haircut and beard styling. His attention to detail, skills, and professionalism were excellent. Really happy with the overall look and service.",
+    author: "SA Creations",
+    initials: "SA",
+    service: "5.0 ★ · Haircut & Beard Styling · Google Review",
   },
   {
     id: "t3",
     quote:
-      "The quiet wash lounge alone makes this studio worth the appointment. My scalp health and hair texture transformed after two micro-mist sessions.",
-    author: "Nadia K.",
-    initials: "NK",
-    service: "Japanese Micro-Mist Scalp Therapy",
+      "One of the best salon experiences I've had. Excellent haircut, professional approach, and great attention to detail. The staff are friendly and understand customer preferences very well. The place is hygienic and well-maintained.",
+    author: "Chethan Naik",
+    initials: "CN",
+    service: "5.0 ★ · Precision Haircut · Google Review",
   },
   {
     id: "t4",
     quote:
-      "My nanoplastia treatment left my hair smooth and manageable through humid weather while keeping all of its natural body and movement.",
-    author: "Meera V.",
-    initials: "MV",
-    service: "Formaldehyde-Free Nanoplastia",
+      "I was nervous about cutting my long hair. Thankfully, the stylist understood my concern and kept the length. The layers turned out really pretty.",
+    author: "Veenasubash",
+    initials: "VS",
+    service: "5.0 ★ · Layered Haircut · Google Review",
   },
 ];
 
@@ -49,34 +49,34 @@ const ROW_TWO_TESTIMONIALS: TestimonialItem[] = [
   {
     id: "t5",
     quote:
-      "Amara's barrier facial calmed weeks of travel sensitivity in a single hour. The studio feels more like an architectural gallery than a salon.",
-    author: "Priya D.",
-    initials: "PD",
-    service: "Cellular Barrier Renewal Facial",
+      "I went for hair colouring and hair spa, and honestly came with a lot of fear because I wasn't sure how the colour would turn out. After seeing the final result, I was so happy! The colour looks gorgeous and the hair spa made my hair feel so nice.",
+    author: "Thanuja Buddu",
+    initials: "TB",
+    service: "5.0 ★ · Hair Colouring & Spa · Google Review",
   },
   {
     id: "t6",
     quote:
-      "Marcus matched my undertone on the first formula. Eight weeks on, there is zero brassiness and no harsh regrowth line at the root.",
-    author: "Elena T.",
-    initials: "ET",
-    service: "Ammonia-Free Global Colour & Gloss",
+      "Had a facial—very nice and relaxing, very nice ambience, and well-behaved, experienced staff. All the services are very affordable and totally worth it. I will definitely visit for my next sitting.",
+    author: "Nikhita Roka",
+    initials: "NR",
+    service: "5.0 ★ · Facial & Ambience · Google Review",
   },
   {
     id: "t7",
     quote:
-      "Consistent precision every four weeks. Appointments start on the minute, and the warm towel finish is a welcome reset between meetings.",
-    author: "Arjun N.",
-    initials: "AN",
-    service: "Tailored Barbering & Restyle",
+      "Visited BAHA for the first time and had a head massage—it was really relaxing. The salon was well maintained, the staff were welcoming, and I was very happy with the service.",
+    author: "Nagaraju Yadav",
+    initials: "NY",
+    service: "5.0 ★ · Head Massage · Google Review",
   },
   {
     id: "t8",
     quote:
-      "Transparent pricing, unhurried specialists, and an atmosphere where you can genuinely relax. Easily the most composed salon experience in the city.",
-    author: "Sophia L.",
-    initials: "SL",
-    service: "Signature Silk Blow-Dry",
+      "The atmosphere was relaxing, energetic, and welcoming, and the salon was exceptionally clean and well-maintained. The staff were friendly, professional, and attentive throughout my visit. Everything was handled with great care.",
+    author: "Anish Bandi",
+    initials: "AB",
+    service: "5.0 ★ · Full Salon Experience · Google Review",
   },
 ];
 
@@ -123,10 +123,10 @@ export function TestimonialsMarqueeGrid() {
           </div>
           <div className="text-left md:text-right">
             <div className="font-serif text-2xl font-medium text-[var(--s-card)]">
-              4.9 / 5 Average Rating
+              5.0 / 5 Google Rating
             </div>
             <p className="mt-1 text-xs text-[#b8ae9e]">
-              Hover any row to pause · Across 340+ studio appointments
+              Hover any row to pause · Based on 101 Google reviews
             </p>
           </div>
         </div>

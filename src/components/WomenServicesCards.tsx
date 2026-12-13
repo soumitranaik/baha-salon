@@ -69,6 +69,24 @@ const WOMEN_SERVICES: WomenServiceCard[] = [
     defaultImage: "/images/salon/pedicure-wash.jpg",
     hoverImage: "/images/salon/reception-lounge.jpg",
   },
+  {
+    id: "hair-spa-scalp",
+    title: "Hair Spa & Scalp Therapy",
+    description: "Deep-conditioning botanical spa and relaxing scalp massage.",
+    priceFrom: "From ₹800",
+    countLabel: "4 services",
+    defaultImage: "/images/salon/wash-lounge.jpg",
+    hoverImage: "/images/salon/hero-wash.jpg",
+  },
+  {
+    id: "threading-brows",
+    title: "Threading & Brow Shaping",
+    description: "Clean, symmetrical brow and facial threading with a soothing finish.",
+    priceFrom: "From ₹50",
+    countLabel: "6 services",
+    defaultImage: "/images/salon/styling-mirrors.jpg",
+    hoverImage: "/images/salon/styling-floor.jpg",
+  },
 ];
 
 interface WomenServicesCardsProps {
@@ -86,7 +104,7 @@ export function WomenServicesCards({ onBookService }: WomenServicesCardsProps) {
         <div className="flex flex-col justify-between gap-6 border-b border-[var(--s-line)] pb-10 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
-              Women&rsquo;s Beauty · 67 Services
+              Women&rsquo;s Beauty · 77 Services
             </p>
             <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
               Women&rsquo;s{" "}

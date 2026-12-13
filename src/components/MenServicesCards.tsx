@@ -87,15 +87,6 @@ const MEN_SERVICES: MenServiceCard[] = [
     defaultImage: "/images/salon/pedicure-wash.jpg",
     hoverImage: "/images/salon/wash-lounge.jpg",
   },
-  {
-    id: "men-body-waxing",
-    title: "Body Waxing",
-    description: "Smooth, careful body waxing.",
-    priceFrom: "From ₹250",
-    countLabel: "14 services",
-    defaultImage: "/images/salon/about-welcome.jpg",
-    hoverImage: "/images/salon/hero-feature.jpg",
-  },
 ];
 
 interface MenServicesCardsProps {
@@ -113,7 +104,7 @@ export function MenServicesCards({ onBookService }: MenServicesCardsProps) {
         <div className="flex flex-col justify-between gap-6 border-b border-[var(--s-line)] pb-10 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
-              Men&rsquo;s Grooming · 75 Services
+              Men&rsquo;s Grooming · 61 Services
             </p>
             <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
               Men&rsquo;s{" "}
