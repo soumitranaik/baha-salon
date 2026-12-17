@@ -49,33 +49,33 @@ export function FaqDashedSection() {
   return (
     <section
       id="faqs"
-      className="border-t border-dashed border-[var(--s-line-strong)] bg-[var(--s-ground)] py-20 lg:py-28"
+      className="border-t border-dashed border-[#111114]/20 bg-[#f6f6f7] py-20 text-[#111114] lg:py-28"
     >
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         {/* Header framed with dashed rules */}
-        <div className="border-b border-dashed border-[var(--s-line-strong)] pb-10 text-center">
-          <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
+        <div className="border-b border-dashed border-[#111114]/20 pb-10 text-center">
+          <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9a7b1c] uppercase">
             Frequently Asked Questions
           </p>
-          <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
+          <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[#111114] sm:text-5xl">
             Clarity before{" "}
-            <span className="italic text-[var(--s-ink2)]">your visit.</span>
+            <span className="italic text-[#52525b]">your visit.</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--s-ink2)]">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#52525b]">
             Answers to common questions about appointments, hair treatments,
             pricing, and visiting BAHA Unisex Salon in Nandini Layout.
           </p>
         </div>
 
         {/* Dashed-Line Accordion Container */}
-        <div className="border-x border-dashed border-[var(--s-line-strong)] bg-[var(--s-card)]/55">
+        <div className="border-x border-dashed border-[#111114]/20 bg-white/60">
           {SALON_FAQS.map((item, idx) => {
             const isOpen = openId === item.id;
             return (
               <div
                 key={item.id}
-                className={`border-b border-dashed border-[var(--s-line-strong)] transition-colors ${
-                  isOpen ? "bg-[var(--s-card)]" : "hover:bg-[var(--s-card)]/70"
+                className={`border-b border-dashed border-[#111114]/20 transition-colors ${
+                  isOpen ? "bg-white" : "hover:bg-white/80"
                 }`}
               >
                 <button
@@ -86,10 +86,10 @@ export function FaqDashedSection() {
                   className="flex w-full items-center justify-between gap-6 px-6 py-6 text-left cursor-pointer sm:px-8"
                 >
                   <div className="flex items-baseline gap-4">
-                    <span className="font-serif text-sm text-[var(--s-gold)]">
+                    <span className="font-serif text-sm font-medium text-[#9a7b1c]">
                       0{idx + 1}
                     </span>
-                    <span className="font-serif text-xl font-medium text-[var(--s-ink)] sm:text-2xl">
+                    <span className="font-serif text-xl font-medium text-[#111114] sm:text-2xl">
                       {item.question}
                     </span>
                   </div>
@@ -97,7 +97,7 @@ export function FaqDashedSection() {
                   {/* Animated + / - indicator */}
                   <span
                     aria-hidden="true"
-                    className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-dashed border-[var(--s-line-strong)] text-[var(--s-ink)]"
+                    className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-dashed border-[#111114]/30 text-[#111114]"
                   >
                     <span className="h-px w-3 bg-current" />
                     <span
@@ -130,8 +130,8 @@ export function FaqDashedSection() {
                       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-dashed border-[var(--s-line)] px-6 pt-4 pb-6 sm:px-8 sm:pl-16">
-                        <p className="max-w-3xl text-sm leading-relaxed text-[var(--s-ink2)]">
+                      <div className="border-t border-dashed border-[#111114]/15 px-6 pt-4 pb-6 sm:px-8 sm:pl-16">
+                        <p className="max-w-3xl text-sm leading-relaxed text-[#52525b]">
                           {item.answer}
                         </p>
                       </div>

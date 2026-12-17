@@ -114,7 +114,7 @@ export function BookingModal({
             animate={{ opacity: 1, backdropFilter: "blur(10px)" }}
             exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
             onClick={handleResetAndClose}
-            className="fixed inset-0 z-40 h-full w-full bg-[#16150f]/55"
+            className="fixed inset-0 z-40 h-full w-full bg-black/75"
           />
 
           {/* Aceternity 3D Spring Modal Panel */}
@@ -179,7 +179,7 @@ export function BookingModal({
 
             {submittedRef ? (
               <div className="py-8">
-                <div className="rounded-sm border border-[var(--s-gold)] bg-[#f0e8d7]/65 p-6">
+                <div className="rounded-sm border border-[var(--s-gold)] bg-[var(--s-gold)]/10 p-6">
                   <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--s-gold)] uppercase">
                     Reference · {submittedRef}
                   </p>
@@ -215,7 +215,7 @@ export function BookingModal({
                   <button
                     type="button"
                     onClick={handleResetAndClose}
-                    className="rounded-sm bg-[var(--s-ink)] px-6 py-3 text-xs font-medium tracking-[0.1em] text-[var(--s-card)] uppercase transition-colors hover:bg-[var(--s-gold)] cursor-pointer"
+                    className="rounded-sm bg-[var(--s-gold)] px-6 py-3 text-xs font-semibold tracking-[0.1em] text-[#09090b] uppercase transition-colors hover:bg-[var(--s-gold-soft)] cursor-pointer"
                   >
                     Return to BAHA Unisex Salon
                   </button>
@@ -246,8 +246,8 @@ export function BookingModal({
                           onClick={() => onToggleService(service.id)}
                           className={`flex items-center justify-between rounded-sm border px-3 py-2.5 text-left text-xs transition-all cursor-pointer ${
                             active
-                              ? "border-[var(--s-gold)] bg-[#f0e8d7] text-[var(--s-ink)]"
-                              : "border-[var(--s-line)] bg-transparent text-[var(--s-ink2)] hover:border-[var(--s-ink)]"
+                              ? "border-[var(--s-gold)] bg-[var(--s-gold)]/15 text-[var(--s-ink)]"
+                              : "border-[var(--s-line)] bg-transparent text-[var(--s-ink2)] hover:border-[var(--s-gold)]/60"
                           }`}
                         >
                           <span className="pr-2 font-medium">{service.name}</span>
@@ -276,8 +276,8 @@ export function BookingModal({
                             onClick={() => setSelectedDay(day.id)}
                             className={`rounded-sm border py-2 text-center text-xs transition-colors cursor-pointer ${
                               active
-                                ? "border-[var(--s-ink)] bg-[var(--s-ink)] text-[var(--s-card)]"
-                                : "border-[var(--s-line)] text-[var(--s-ink2)] hover:border-[var(--s-ink)]"
+                                ? "border-[var(--s-gold)] bg-[var(--s-gold)] font-semibold text-[#09090b]"
+                                : "border-[var(--s-line)] text-[var(--s-ink2)] hover:border-[var(--s-gold)]/60"
                             }`}
                           >
                             <span className="block font-medium">
@@ -306,8 +306,8 @@ export function BookingModal({
                             onClick={() => setSelectedTime(slot)}
                             className={`rounded-sm border py-2.5 text-center text-xs font-medium transition-colors cursor-pointer ${
                               active
-                                ? "border-[var(--s-ink)] bg-[var(--s-ink)] text-[var(--s-card)]"
-                                : "border-[var(--s-line)] text-[var(--s-ink2)] hover:border-[var(--s-ink)]"
+                                ? "border-[var(--s-gold)] bg-[var(--s-gold)] font-semibold text-[#09090b]"
+                                : "border-[var(--s-line)] text-[var(--s-ink2)] hover:border-[var(--s-gold)]/60"
                             }`}
                           >
                             {slot}
@@ -372,7 +372,7 @@ export function BookingModal({
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-[#8b2e1f]">
+                  <p role="alert" className="text-xs font-medium text-[#e57373]">
                     {error}
                   </p>
                 )}
@@ -380,7 +380,7 @@ export function BookingModal({
                 <div className="flex justify-end border-t border-[var(--s-line)] pt-5">
                   <button
                     type="submit"
-                    className="rounded-sm bg-[var(--s-ink)] px-6 py-3 text-xs font-medium tracking-[0.12em] text-[var(--s-card)] uppercase transition-colors hover:bg-[var(--s-gold)] cursor-pointer"
+                    className="rounded-sm bg-[var(--s-gold)] px-6 py-3 text-xs font-semibold tracking-[0.12em] text-[#09090b] uppercase transition-colors hover:bg-[var(--s-gold-soft)] cursor-pointer"
                   >
                     Confirm Request
                   </button>

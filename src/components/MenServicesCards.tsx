@@ -97,21 +97,21 @@ export function MenServicesCards({ onBookService }: MenServicesCardsProps) {
   return (
     <section
       id="men-services"
-      className="border-t border-[var(--s-line)] bg-[var(--s-ground)] py-20 lg:py-24"
+      className="border-t border-[#111114]/12 bg-white py-20 text-[#111114] lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[var(--s-line)] pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#111114]/12 pb-10 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9a7b1c] uppercase">
               Men&rsquo;s Grooming · 61 Services
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
+            <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[#111114] sm:text-5xl">
               Men&rsquo;s{" "}
-              <span className="italic text-[var(--s-ink2)]">Services.</span>
+              <span className="italic text-[#52525b]">Services.</span>
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[var(--s-ink2)]">
+          <p className="max-w-md text-sm leading-relaxed text-[#52525b]">
             Hair Treatment — Permanent books online; for everyday haircuts and
             grooming, book ahead or simply drop in.
           </p>
@@ -143,30 +143,30 @@ export function MenServicesCards({ onBookService }: MenServicesCardsProps) {
                   // Preload hover image via off-screen pseudo-element
                   "before:fixed before:inset-0 before:z-[-1] before:bg-[image:var(--card-hover-bg)] before:opacity-0",
                   "hover:bg-[image:var(--card-hover-bg)]",
-                  // Espresso overlay on hover
-                  "after:pointer-events-none after:absolute after:inset-0 after:bg-[#16150f] after:opacity-25 after:transition-opacity after:duration-300 hover:after:opacity-65",
+                  // Obsidian overlay on hover
+                  "after:pointer-events-none after:absolute after:inset-0 after:bg-[#09090b] after:opacity-30 after:transition-opacity after:duration-300 hover:after:opacity-70",
                   "transition-all duration-500"
                 )}
               >
                 {/* Persistent bottom readability scrim */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#16150f]/90 via-[#16150f]/45 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#09090b]/95 via-[#09090b]/55 to-transparent" />
 
                 {/* Top Price & Count Pill */}
                 <div className="relative z-10 flex items-center justify-between">
-                  <span className="rounded-sm border border-white/20 bg-[#16150f]/75 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[var(--s-card)] backdrop-blur-xs">
+                  <span className="rounded-sm border border-[var(--s-gold)]/35 bg-[#09090b]/80 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#f5f2eb] backdrop-blur-xs">
                     {service.priceFrom}
                   </span>
-                  <span className="text-[11px] font-medium tracking-[0.1em] text-[var(--s-card)]/90 uppercase drop-shadow-xs">
+                  <span className="text-[11px] font-medium tracking-[0.1em] text-[#f5f2eb]/90 uppercase drop-shadow-xs">
                     {service.countLabel}
                   </span>
                 </div>
 
                 {/* Bottom Title & Description */}
                 <div className="text relative z-10">
-                  <h3 className="font-serif text-2xl leading-snug font-medium text-[var(--s-card)]">
+                  <h3 className="font-serif text-2xl leading-snug font-medium text-[#f5f2eb]">
                     {service.title}
                   </h3>
-                  <p className="my-3 text-sm leading-relaxed text-[#f0e8d7]/90">
+                  <p className="my-3 text-sm leading-relaxed text-[#f5f2eb]/85">
                     {service.description}
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-[var(--s-gold-on-dark)] uppercase transition-transform duration-300 group-hover:translate-x-1">
@@ -182,7 +182,7 @@ export function MenServicesCards({ onBookService }: MenServicesCardsProps) {
         <div className="mt-12 flex justify-center">
           <a
             href="#services"
-            className="inline-flex items-center gap-2 rounded-sm border border-[var(--s-ink)] bg-transparent px-7 py-3.5 text-xs font-medium tracking-[0.12em] text-[var(--s-ink)] uppercase transition-colors hover:bg-[var(--s-ink)] hover:text-[var(--s-card)]"
+            className="inline-flex items-center gap-2 rounded-sm border border-[#111114] bg-[#111114] px-7 py-3.5 text-xs font-medium tracking-[0.12em] text-white uppercase transition-colors hover:border-[#9a7b1c] hover:bg-[#9a7b1c]"
           >
             <span>View All Men&rsquo;s Services</span>
             <span aria-hidden="true">→</span>

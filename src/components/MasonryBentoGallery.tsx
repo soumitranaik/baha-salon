@@ -121,7 +121,7 @@ export function MasonryBentoGallery() {
               className="group relative break-inside-avoid overflow-hidden rounded-sm border border-[var(--s-line)] bg-[var(--s-ground)] p-1.5 shadow-xs"
             >
               <div
-                className={`relative w-full overflow-hidden rounded-xs bg-[#e6dbc5] ${item.aspectClass}`}
+                className={`relative w-full overflow-hidden rounded-xs bg-[#09090b] ${item.aspectClass}`}
               >
                 <img
                   src={item.src}
@@ -129,12 +129,12 @@ export function MasonryBentoGallery() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                {/* Hover Espresso Overlay + Caption */}
-                <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#16150f]/85 via-[#16150f]/30 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="text-[10px] font-medium tracking-[0.18em] text-[var(--s-gold-on-dark)] uppercase">
+                {/* Hover Obsidian Overlay + Caption */}
+                <div className="pointer-events-none absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#09090b]/90 via-[#09090b]/40 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="text-[10px] font-medium tracking-[0.18em] text-[var(--s-gold)] uppercase">
                     {item.category}
                   </span>
-                  <figcaption className="mt-1 font-serif text-lg leading-snug text-[var(--s-card)]">
+                  <figcaption className="mt-1 font-serif text-lg leading-snug text-[#f5f2eb]">
                     {item.title}
                   </figcaption>
                 </div>

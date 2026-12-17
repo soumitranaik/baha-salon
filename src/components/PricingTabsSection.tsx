@@ -86,7 +86,7 @@ export function PricingTabsSection({
                   onClick={() => setActiveCategory(category)}
                   className={`relative rounded-xs px-4 py-2 text-xs font-medium tracking-[0.06em] uppercase transition-colors cursor-pointer ${
                     isActive
-                      ? "text-[var(--s-card)]"
+                      ? "font-semibold text-[#09090b]"
                       : "text-[var(--s-ink2)] hover:text-[var(--s-ink)]"
                   }`}
                 >
@@ -98,7 +98,7 @@ export function PricingTabsSection({
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 32 }
                       }
-                      className="absolute inset-0 rounded-xs bg-[var(--s-ink)]"
+                      className="absolute inset-0 rounded-xs bg-[var(--s-gold)]"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -139,86 +139,48 @@ export function PricingTabsSection({
                   key={service.id}
                   className={`flex flex-col justify-between rounded-sm border p-7 transition-all ${
                     isFeatured
-                      ? "border-[var(--s-ink)] bg-[var(--s-ink)] text-[var(--s-ground)] shadow-lg"
-                      : "border-[var(--s-line-strong)] bg-[var(--s-card)] text-[var(--s-ink)] shadow-xs"
+                      ? "border-[var(--s-gold)] bg-gradient-to-b from-[#1a160c] to-[#111114] text-[var(--s-ink)] shadow-xl shadow-black/50"
+                      : "border-[var(--s-line)] bg-[var(--s-ground)] text-[var(--s-ink)] shadow-xs"
                   }`}
                 >
                   <div>
                     {/* Top Meta Row */}
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`text-[11px] font-medium tracking-[0.16em] uppercase ${
-                          isFeatured
-                            ? "text-[var(--s-gold-on-dark)]"
-                            : "text-[var(--s-gold)]"
-                        }`}
-                      >
+                      <span className="text-[11px] font-medium tracking-[0.16em] text-[var(--s-gold)] uppercase">
                         {isFeatured ? "Most Requested" : service.category}
                       </span>
-                      <span
-                        className={`rounded-sm border px-2 py-0.5 text-[11px] ${
-                          isFeatured
-                            ? "border-white/15 text-[#d4cbbd]"
-                            : "border-[var(--s-line)] text-[var(--s-mute)]"
-                        }`}
-                      >
+                      <span className="rounded-sm border border-[var(--s-line)] px-2 py-0.5 text-[11px] text-[var(--s-mute)]">
                         {formatDuration(service.durationMinutes)}
                       </span>
                     </div>
 
                     {/* Title & Price */}
-                    <h3
-                      className={`mt-4 font-serif text-2xl font-medium ${
-                        isFeatured ? "text-[var(--s-card)]" : "text-[var(--s-ink)]"
-                      }`}
-                    >
+                    <h3 className="mt-4 font-serif text-2xl font-medium text-[var(--s-ink)]">
                       {service.name}
                     </h3>
 
                     <div className="mt-4 flex items-baseline gap-2">
-                      <span
-                        className={`font-serif text-4xl font-medium ${
-                          isFeatured
-                            ? "text-[var(--s-card)]"
-                            : "text-[var(--s-ink)]"
-                        }`}
-                      >
+                      <span className="font-serif text-4xl font-medium text-[var(--s-ink)]">
                         ₹{service.price.toLocaleString("en-IN")}
                       </span>
-                      <span
-                        className={`text-xs ${
-                          isFeatured ? "text-[#b8ae9e]" : "text-[var(--s-mute)]"
-                        }`}
-                      >
+                      <span className="text-xs text-[var(--s-mute)]">
                         · {service.cadence}
                       </span>
                     </div>
 
-                    <p
-                      className={`mt-4 text-sm leading-relaxed ${
-                        isFeatured ? "text-[#e4dccb]" : "text-[var(--s-ink2)]"
-                      }`}
-                    >
+                    <p className="mt-4 text-sm leading-relaxed text-[var(--s-ink2)]">
                       {service.summary}
                     </p>
 
                     {/* Divider */}
-                    <div
-                      className={`my-6 border-t ${
-                        isFeatured ? "border-white/15" : "border-[var(--s-line)]"
-                      }`}
-                    />
+                    <div className="my-6 border-t border-[var(--s-line)]" />
 
                     {/* Included Protocol Steps */}
                     <ul className="space-y-3">
                       {service.included.map((step) => (
                         <li
                           key={step}
-                          className={`flex items-start gap-2.5 text-sm ${
-                            isFeatured
-                              ? "text-[#f0e8d7]/90"
-                              : "text-[var(--s-ink2)]"
-                          }`}
+                          className="flex items-start gap-2.5 text-sm text-[var(--s-ink2)]"
                         >
                           <svg
                             width="16"
@@ -226,11 +188,7 @@ export function PricingTabsSection({
                             viewBox="0 0 16 16"
                             fill="none"
                             aria-hidden="true"
-                            className={`mt-0.5 shrink-0 ${
-                              isFeatured
-                                ? "text-[var(--s-gold-on-dark)]"
-                                : "text-[var(--s-gold)]"
-                            }`}
+                            className="mt-0.5 shrink-0 text-[var(--s-gold)]"
                           >
                             <path
                               d="M3.5 8.5L6.5 11.5L12.5 4.5"
@@ -251,12 +209,12 @@ export function PricingTabsSection({
                     <button
                       type="button"
                       onClick={() => onToggleService(service.id)}
-                      className={`w-full rounded-sm border py-3 text-xs font-medium tracking-[0.12em] uppercase transition-colors cursor-pointer ${
+                      className={`w-full rounded-sm border py-3 text-xs font-semibold tracking-[0.12em] uppercase transition-colors cursor-pointer ${
                         isSelected
-                          ? "border-[var(--s-gold)] bg-[var(--s-gold)] text-[var(--s-card)]"
+                          ? "border-[var(--s-gold)] bg-[var(--s-gold)] text-[#09090b]"
                           : isFeatured
-                            ? "border-[var(--s-card)] bg-[var(--s-card)] text-[var(--s-ink)] hover:border-[var(--s-gold-on-dark)] hover:bg-[var(--s-gold-on-dark)]"
-                            : "border-[var(--s-ink)] bg-transparent text-[var(--s-ink)] hover:bg-[var(--s-ink)] hover:text-[var(--s-card)]"
+                            ? "border-[var(--s-gold)] bg-[var(--s-gold)] text-[#09090b] hover:border-[var(--s-gold-soft)] hover:bg-[var(--s-gold-soft)]"
+                            : "border-[var(--s-line-strong)] bg-transparent text-[var(--s-ink)] hover:border-[var(--s-gold)] hover:bg-[var(--s-gold)] hover:text-[#09090b]"
                       }`}
                     >
                       {isSelected ? "Added to Visit ✓" : "+ Add to Visit"}
@@ -307,7 +265,7 @@ export function PricingTabsSection({
                 <button
                   type="button"
                   onClick={onReserveSelected}
-                  className="rounded-sm bg-[var(--s-ink)] px-5 py-3 text-xs font-medium tracking-[0.1em] text-[var(--s-card)] uppercase transition-colors hover:bg-[var(--s-gold)] cursor-pointer"
+                  className="rounded-sm bg-[var(--s-gold)] px-5 py-3 text-xs font-semibold tracking-[0.1em] text-[#09090b] uppercase transition-colors hover:bg-[var(--s-gold-soft)] cursor-pointer"
                 >
                   Reserve This Visit →
                 </button>

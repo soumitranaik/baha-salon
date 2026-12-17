@@ -25,14 +25,14 @@ export function Navbar({ selectedCount, onOpenBooking }: NavbarProps) {
     <header className="sticky top-4 z-40 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         {/* Floating Pill Navbar */}
-        <div className="relative flex items-center justify-between rounded-full border border-[var(--s-line-strong)] bg-[var(--s-card)]/90 px-4 py-2.5 shadow-sm backdrop-blur-md sm:px-6">
+        <div className="relative flex items-center justify-between rounded-full border border-[var(--s-line-strong)] bg-[#111114]/90 px-4 py-2.5 shadow-lg shadow-black/40 backdrop-blur-md sm:px-6">
           {/* Brand Logo */}
           <a
-            href="#"
-            className="inline-flex items-center rounded-full bg-[var(--s-ink)] px-3.5 py-1.5 transition-opacity hover:opacity-90 focus:outline-none"
+            href="/home"
+            className="inline-flex items-center px-1 py-0.5 transition-opacity hover:opacity-90 focus:outline-none"
           >
             <img
-              src="/images/baha-logo.png"
+              src="/images/baha-logo.png?v=2"
               alt="BAHA Unisex Salon"
               className="h-8 w-auto object-contain sm:h-9"
             />
@@ -74,7 +74,7 @@ export function Navbar({ selectedCount, onOpenBooking }: NavbarProps) {
                           ? { duration: 0 }
                           : { type: "spring", stiffness: 380, damping: 30 }
                       }
-                      className="absolute inset-0 rounded-full bg-[var(--s-ground)]"
+                      className="absolute inset-0 rounded-full bg-[var(--s-gold)]/15"
                     />
                   )}
                 </AnimatePresence>
@@ -88,12 +88,12 @@ export function Navbar({ selectedCount, onOpenBooking }: NavbarProps) {
             <button
               type="button"
               onClick={onOpenBooking}
-              className="group/modal-btn relative inline-flex items-center justify-center overflow-hidden rounded-full border border-[var(--s-ink)] bg-[var(--s-ink)] px-4 py-2 text-xs font-medium tracking-[0.1em] text-[var(--s-card)] uppercase transition-colors hover:border-[var(--s-gold)] hover:bg-[var(--s-gold)] cursor-pointer sm:px-5"
+              className="group/modal-btn relative inline-flex items-center justify-center overflow-hidden rounded-full border border-[var(--s-gold)] bg-[var(--s-gold)] px-4 py-2 text-xs font-semibold tracking-[0.1em] text-[#09090b] uppercase transition-colors hover:border-[var(--s-gold-soft)] hover:bg-[var(--s-gold-soft)] cursor-pointer sm:px-5"
             >
               <span className="inline-flex items-center gap-2 transition duration-500 group-hover/modal-btn:translate-x-[200%]">
                 <span>Book Visit</span>
                 {selectedCount > 0 && (
-                  <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--s-card)] px-1 text-[10px] font-semibold text-[var(--s-ink)]">
+                  <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#09090b] px-1 text-[10px] font-semibold text-[var(--s-gold)]">
                     {selectedCount}
                   </span>
                 )}

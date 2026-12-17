@@ -61,7 +61,7 @@ export const HeroParallax = ({
     useTransform(
       scrollYProgress,
       [0, 0.2],
-      prefersReducedMotion ? [1, 1] : [0.2, 1]
+      prefersReducedMotion ? [1, 1] : [0.1, 1]
     ),
     springConfig
   );
@@ -181,7 +181,7 @@ export const Header = ({
               <button
                 type="button"
                 onClick={onReserveClick}
-                className="group/modal-btn relative inline-flex items-center justify-center overflow-hidden rounded-sm bg-[var(--s-ink)] px-7 py-3.5 text-xs font-medium tracking-[0.12em] text-[var(--s-card)] uppercase transition-colors hover:bg-[var(--s-gold)] cursor-pointer"
+                className="group/modal-btn relative inline-flex items-center justify-center overflow-hidden rounded-sm bg-[var(--s-gold)] px-7 py-3.5 text-xs font-semibold tracking-[0.12em] text-[#09090b] uppercase transition-colors hover:bg-[var(--s-gold-soft)] cursor-pointer"
               >
                 <span className="transition duration-500 group-hover/modal-btn:translate-x-[250%]">
                   Book Visit
@@ -210,7 +210,7 @@ export const Header = ({
             )}
             <a
               href="#services"
-              className="rounded-sm border border-[var(--s-line-strong)] bg-[var(--s-card)]/80 px-7 py-3.5 text-xs font-medium tracking-[0.12em] text-[var(--s-ink)] uppercase transition-colors hover:border-[var(--s-ink)] hover:bg-[var(--s-card)]"
+              className="rounded-sm border border-[var(--s-line-strong)] bg-[var(--s-card)]/80 px-7 py-3.5 text-xs font-medium tracking-[0.12em] text-[var(--s-ink)] uppercase transition-colors hover:border-[var(--s-gold)] hover:text-[var(--s-gold)]"
             >
               Explore Service Menu
             </a>
@@ -225,7 +225,7 @@ export const Header = ({
           }}
           className="pointer-events-none lg:col-span-5"
         >
-          <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#e6dbc5] shadow-2xl shadow-[#16150f]/25">
+          <div className="aspect-[4/3] w-full overflow-hidden rounded-sm border border-[var(--s-line-strong)] bg-[#111114] shadow-2xl shadow-black/70">
             <img
               src="/images/salon/hero-feature.jpg"
               alt="BAHA Unisex Salon reception desk with brand emblem and certification wall"
@@ -271,8 +271,8 @@ export const ProductCard = ({
           alt={product.title}
         />
       </a>
-      <div className="absolute inset-0 h-full w-full opacity-0 group-hover/product:opacity-80 bg-[var(--s-ink)] transition-opacity duration-300 pointer-events-none" />
-      <h2 className="font-serif text-xl tracking-wide absolute bottom-5 left-5 opacity-0 group-hover/product:opacity-100 text-[var(--s-card)] transition-opacity duration-300 pointer-events-none">
+      <div className="absolute inset-0 h-full w-full opacity-0 group-hover/product:opacity-80 bg-[#09090b] transition-opacity duration-300 pointer-events-none" />
+      <h2 className="font-serif text-xl tracking-wide absolute bottom-5 left-5 opacity-0 group-hover/product:opacity-100 text-[#f5f2eb] transition-opacity duration-300 pointer-events-none">
         {product.title}
       </h2>
     </motion.div>

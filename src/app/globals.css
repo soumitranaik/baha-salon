@@ -5,18 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Reference palette from hairwayssalon.in */
-  --s-ground: #f0e8d7;
-  --s-ground-deep: #e6dbc5;
-  --s-card: #fffdf8;
-  --s-ink: #16150f;
-  --s-ink2: #5a5247;
-  --s-mute: #6b6254;
-  --s-gold: #7a5610;
-  --s-gold-soft: #966d1d;
-  --s-gold-on-dark: #c9a154;
-  --s-line: rgba(22, 21, 15, 0.14);
-  --s-line-strong: rgba(22, 21, 15, 0.28);
+  /* Luxury Black & Gold Palette */
+  --s-ground: #09090b;
+  --s-ground-deep: #040406;
+  --s-card: #111114;
+  --s-ink: #f5f2eb;
+  --s-ink2: #b8b3a8;
+  --s-mute: #858077;
+  --s-gold: #d4af37;
+  --s-gold-soft: #e6c86e;
+  --s-gold-on-dark: #d4af37;
+  --s-line: rgba(212, 175, 55, 0.16);
+  --s-line-strong: rgba(212, 175, 55, 0.36);
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);

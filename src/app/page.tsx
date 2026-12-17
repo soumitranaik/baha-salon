@@ -2,18 +2,13 @@
 
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
-import HeroParallaxDemo from "@/components/hero-parallax-demo";
-import { WomenServicesCards } from "@/components/WomenServicesCards";
-import { MenServicesCards } from "@/components/MenServicesCards";
-import { PricingTabsSection } from "@/components/PricingTabsSection";
-import { StudioSpaces } from "@/components/StudioSpaces";
-import { MasonryBentoGallery } from "@/components/MasonryBentoGallery";
-import { FaqDashedSection } from "@/components/FaqDashedSection";
+import { CoiffeurHeroSlider } from "@/components/CoiffeurHeroSlider";
+import { SalonVideoShowcase } from "@/components/SalonVideoShowcase";
 import { TestimonialsMarqueeGrid } from "@/components/TestimonialsMarqueeGrid";
 import { BookingModal } from "@/components/BookingModal";
-import { SALON_INFO, SPECIALISTS, STUDIO_HOURS } from "@/data/salon";
+import { SALON_INFO, STUDIO_HOURS } from "@/data/salon";
 
-export default function HomePage() {
+export default function RootHomePage() {
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([
     "architectural-cut",
   ]);
@@ -25,10 +20,6 @@ export default function HomePage() {
     );
   }
 
-  function handleBookWithSpecialist() {
-    setIsBookingOpen(true);
-  }
-
   return (
     <div className="flex min-h-screen flex-col bg-[var(--s-ground)] text-[var(--s-ink)]">
       <Navbar
@@ -37,109 +28,11 @@ export default function HomePage() {
       />
 
       <main className="flex-1">
-        {/* HERO PARALLAX SECTION */}
-        <HeroParallaxDemo onReserveClick={() => setIsBookingOpen(true)} />
+        {/* COIFFEUR-STYLE HERO SLIDER */}
+        <CoiffeurHeroSlider onBookVisit={() => setIsBookingOpen(true)} />
 
-        {/* 4-COLUMN WOMEN'S SERVICES (BACKGROUND OVERLAY CARDS) */}
-        <WomenServicesCards onBookService={() => setIsBookingOpen(true)} />
-
-        {/* 4-COLUMN MEN'S SERVICES (BACKGROUND OVERLAY CARDS) */}
-        <MenServicesCards onBookService={() => setIsBookingOpen(true)} />
-
-        {/* SERVICES & PRICING TABS */}
-        <PricingTabsSection
-          selectedIds={selectedServiceIds}
-          onToggleService={toggleService}
-          onReserveSelected={() => setIsBookingOpen(true)}
-        />
-
-        {/* PHILOSOPHY & INTERACTIVE STUDIO SPACES */}
-        <StudioSpaces />
-
-        {/* SENIOR SPECIALISTS (commented out for now)
-        <section
-          id="specialists"
-          className="border-t border-[var(--s-line)] bg-[var(--s-card)] py-20 lg:py-28"
-        >
-          <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 border-b border-[var(--s-line)] pb-10 md:flex-row md:items-end">
-              <div>
-                <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
-                  Senior Practitioners
-                </p>
-                <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
-                  Experienced hands,{" "}
-                  <span className="italic text-[var(--s-ink2)]">
-                    dedicated focus.
-                  </span>
-                </h2>
-              </div>
-              <p className="max-w-md text-sm leading-relaxed text-[var(--s-ink2)]">
-                Each chair is led by a senior specialist who manages your
-                consultation, formulation, and finish from start to end.
-              </p>
-            </div>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {SPECIALISTS.map((person) => (
-                <article
-                  key={person.id}
-                  className="flex flex-col justify-between rounded-sm border border-[var(--s-line)] bg-[var(--s-ground)]/35 p-6 transition-colors hover:border-[var(--s-line-strong)] hover:bg-[var(--s-ground)]/60"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--s-line-strong)] bg-[var(--s-card)] font-serif text-base font-medium text-[var(--s-ink)]">
-                        {person.initials}
-                      </span>
-                      <span className="text-[11px] font-medium tracking-[0.14em] text-[var(--s-mute)] uppercase">
-                        {person.experience}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-5 font-serif text-2xl font-medium text-[var(--s-ink)]">
-                      {person.name}
-                    </h3>
-                    <p className="mt-1 text-xs font-medium tracking-[0.06em] text-[var(--s-gold)] uppercase">
-                      {person.role}
-                    </p>
-
-                    <p className="mt-4 text-sm leading-relaxed text-[var(--s-ink2)]">
-                      {person.note}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-1.5">
-                      {person.specialties.map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-sm border border-[var(--s-line)] bg-[var(--s-card)] px-2.5 py-1 text-[11px] text-[var(--s-ink2)]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 border-t border-[var(--s-line)] pt-4">
-                    <button
-                      type="button"
-                      onClick={handleBookWithSpecialist}
-                      className="text-xs font-medium tracking-[0.1em] text-[var(--s-ink)] uppercase transition-colors hover:text-[var(--s-gold)] cursor-pointer"
-                    >
-                      Book with {person.name.split(" ")[0]} →
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-        */}
-
-        {/* GALLERY (MASONRY BENTO GRID) */}
-        <MasonryBentoGallery />
-
-        {/* FAQS WITH DASHED LINES */}
-        <FaqDashedSection />
+        {/* WIDESCREEN SALON VIDEO SHOWCASE */}
+        <SalonVideoShowcase />
 
         {/* CLIENT REFLECTIONS (MARQUEE GRID) */}
         <TestimonialsMarqueeGrid />
@@ -154,9 +47,9 @@ export default function HomePage() {
           <div className="grid gap-12 border-b border-[var(--s-line)] pb-14 md:grid-cols-12">
             {/* Brand & Address */}
             <div className="md:col-span-5">
-              <div className="inline-block rounded-sm border border-[var(--s-line)] bg-[var(--s-ink)] px-4 py-2.5">
+              <div className="inline-block rounded-sm border border-[var(--s-line-strong)] bg-[var(--s-card)] px-4 py-2.5">
                 <img
-                  src="/images/baha-logo.png"
+                  src="/images/baha-logo.png?v=2"
                   alt={SALON_INFO.name}
                   className="h-14 w-auto object-contain"
                 />
@@ -220,7 +113,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setIsBookingOpen(true)}
-                className="group/modal-btn relative mt-6 inline-flex w-full items-center justify-center overflow-hidden rounded-sm bg-[var(--s-ink)] px-5 py-3 text-xs font-medium tracking-[0.12em] text-[var(--s-card)] uppercase transition-colors hover:bg-[var(--s-gold)] cursor-pointer"
+                className="group/modal-btn relative mt-6 inline-flex w-full items-center justify-center overflow-hidden rounded-sm bg-[var(--s-gold)] px-5 py-3 text-xs font-semibold tracking-[0.12em] text-[#09090b] uppercase transition-colors hover:bg-[var(--s-gold-soft)] cursor-pointer"
               >
                 <span className="transition duration-500 group-hover/modal-btn:translate-x-[300%]">
                   Book Visit

@@ -82,19 +82,19 @@ const ROW_TWO_TESTIMONIALS: TestimonialItem[] = [
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
-    <figure className="flex w-[340px] shrink-0 flex-col justify-between rounded-sm border border-white/12 bg-[#1e1c14] p-6 transition-colors hover:border-[var(--s-gold-on-dark)]/50 sm:w-[390px]">
-      <blockquote className="text-sm leading-relaxed text-[#f0e8d7]/90">
+    <figure className="flex w-[340px] shrink-0 flex-col justify-between rounded-sm border border-[var(--s-line)] bg-[var(--s-card)] p-6 transition-colors hover:border-[var(--s-gold)]/60 sm:w-[390px]">
+      <blockquote className="text-sm leading-relaxed text-[var(--s-ink)]/90">
         &ldquo;{item.quote}&rdquo;
       </blockquote>
-      <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-white/15 bg-[#16150f] font-serif text-xs font-medium text-[var(--s-gold-on-dark)]">
+      <figcaption className="mt-6 flex items-center gap-3 border-t border-[var(--s-line)] pt-4">
+        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[var(--s-line-strong)] bg-[#09090b] font-serif text-xs font-medium text-[var(--s-gold)]">
           {item.initials}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-xs font-medium tracking-[0.08em] text-[var(--s-card)] uppercase">
+          <div className="truncate text-xs font-medium tracking-[0.08em] text-[var(--s-ink)] uppercase">
             {item.author}
           </div>
-          <div className="truncate text-[11px] text-[#b8ae9e]">
+          <div className="truncate text-[11px] text-[var(--s-ink2)]">
             {item.service}
           </div>
         </div>
@@ -107,25 +107,25 @@ export function TestimonialsMarqueeGrid() {
   return (
     <section
       id="testimonials"
-      className="overflow-hidden bg-[var(--s-ink)] py-20 text-[var(--s-ground)] lg:py-28"
+      className="overflow-hidden border-t border-[var(--s-line)] bg-[#040406] py-20 text-[var(--s-ink)] lg:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/12 pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[var(--s-line)] pb-10 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold-on-dark)] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[var(--s-gold)] uppercase">
               Client Reflections
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-card)] sm:text-5xl">
+            <h2 className="mt-3 font-serif text-4xl font-normal tracking-tight text-[var(--s-ink)] sm:text-5xl">
               Words from{" "}
-              <span className="italic text-[#b8ae9e]">the chair.</span>
+              <span className="italic text-[var(--s-ink2)]">the chair.</span>
             </h2>
           </div>
           <div className="text-left md:text-right">
-            <div className="font-serif text-2xl font-medium text-[var(--s-card)]">
+            <div className="font-serif text-2xl font-medium text-[var(--s-ink)]">
               5.0 / 5 Google Rating
             </div>
-            <p className="mt-1 text-xs text-[#b8ae9e]">
+            <p className="mt-1 text-xs text-[var(--s-ink2)]">
               Hover any row to pause · Based on 101 Google reviews
             </p>
           </div>
