@@ -4,7 +4,10 @@ import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CoiffeurHeroSlider } from "@/components/CoiffeurHeroSlider";
 import { GoldStatsStrip } from "@/components/GoldStatsStrip";
+import { AboutSpotlightSection } from "@/components/AboutSpotlightSection";
 import { SalonVideoShowcase } from "@/components/SalonVideoShowcase";
+import { UnifiedServicesCards } from "@/components/UnifiedServicesCards";
+import { SalonHighlightsGrid } from "@/components/SalonHighlightsGrid";
 import { TestimonialsMarqueeGrid } from "@/components/TestimonialsMarqueeGrid";
 import { BookingModal } from "@/components/BookingModal";
 import { SALON_INFO, STUDIO_HOURS } from "@/data/salon";
@@ -37,6 +40,15 @@ export default function RootHomePage() {
 
         {/* WIDESCREEN SALON VIDEO SHOWCASE */}
         <SalonVideoShowcase />
+
+        {/* ABOUT SPOTLIGHT SECTION */}
+        <AboutSpotlightSection onBookVisit={() => setIsBookingOpen(true)} />
+
+        {/* UNIFIED SERVICES (WOMEN & MEN) */}
+        <UnifiedServicesCards onBookService={() => setIsBookingOpen(true)} />
+
+        {/* BLACK & GOLD HIGHLIGHTS CHECKERBOARD */}
+        <SalonHighlightsGrid />
 
         {/* CLIENT REFLECTIONS (MARQUEE GRID) */}
         <TestimonialsMarqueeGrid />

@@ -38,12 +38,12 @@ export function SalonVideoShowcase() {
 
         {/* Centered Play Overlay (hidden while playing) */}
         {!isPlaying && (
-          <div className="absolute inset-0 flex items-center justify-center bg-[#09090b]/25 transition-colors">
+          <div className="absolute inset-0 flex items-center justify-center bg-[#09090b]/20 transition-colors">
             <button
               type="button"
               onClick={handlePlayClick}
               aria-label="Play salon showcase video"
-              className="group flex h-20 w-20 items-center justify-center rounded-full border border-white/80 bg-[#09090b]/45 text-white backdrop-blur-xs transition-all duration-300 hover:scale-105 hover:border-[var(--s-gold)] hover:bg-[var(--s-gold)] hover:text-[#09090b] cursor-pointer sm:h-24 sm:w-24"
+              className="group flex h-20 w-20 items-center justify-center rounded-full border border-white/85 bg-[#09090b]/50 text-white backdrop-blur-xs transition-all duration-300 hover:scale-105 hover:border-[var(--s-gold)] hover:bg-[var(--s-gold)] hover:text-[#09090b] cursor-pointer sm:h-24 sm:w-24"
             >
               <svg
                 width="28"
