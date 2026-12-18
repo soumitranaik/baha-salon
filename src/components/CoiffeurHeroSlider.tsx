@@ -204,7 +204,7 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
               {/* Layer 1 (z-10): Giant BAHA Gold Logo behind the model */}
               <motion.div
                 style={prefersReducedMotion ? undefined : { x: wordX, y: wordY }}
-                className="pointer-events-none relative z-10 -mt-28 select-none sm:-mt-36 lg:-mt-48"
+                className="pointer-events-none relative z-10 mt-2 select-none sm:mt-0 lg:-mt-48"
               >
                 <motion.div
                   initial={
@@ -232,14 +232,14 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                 </motion.div>
               </motion.div>
 
-              {/* Layer 2 (z-20): Center Model Cutout overlapping in front of giant logo */}
+              {/* Layer 2: Center Model Cutout (on mobile: stacked above text at z-30; on lg+: absolute bottom-center at z-20) */}
               <motion.div
                 style={
                   prefersReducedMotion ? undefined : { x: modelX, y: modelY }
                 }
-                className={`pointer-events-none absolute bottom-0 left-1/2 z-20 -translate-x-1/2 ${
+                className={`pointer-events-none relative z-30 -mt-14 mx-auto lg:absolute lg:bottom-0 lg:left-1/2 lg:z-20 lg:mt-0 lg:-translate-x-1/2 ${
                   activeSlide.modelContainerClass ??
-                  "w-[290px] sm:w-[360px] lg:w-[440px]"
+                  "w-[260px] sm:w-[320px] lg:w-[440px]"
                 }`}
               >
                 <motion.div
@@ -269,14 +269,14 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                 </motion.div>
               </motion.div>
 
-              {/* Layer 3 (z-30): Left Callout + Book Visit Button (slides from left) */}
+              {/* Layer 3: Left Callout + Book Visit Button (slides from left) */}
               <motion.div
                 style={
                   prefersReducedMotion
                     ? undefined
                     : { x: calloutX, y: calloutY }
                 }
-                className="relative z-30 mt-6 self-start lg:absolute lg:top-1/2 lg:left-0 lg:mt-0 lg:-translate-y-1/4"
+                className="relative z-20 mt-4 self-start lg:absolute lg:top-1/2 lg:left-0 lg:z-30 lg:mt-0 lg:-translate-y-1/4"
               >
                 <motion.div
                   initial={
@@ -353,14 +353,14 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                 </motion.div>
               </motion.div>
 
-              {/* Layer 4 (z-30): Right Boxed Callout + Salon Openings Button (slides from right) */}
+              {/* Layer 4: Right Boxed Callout + Secondary Button (slides from right) */}
               <motion.div
                 style={
                   prefersReducedMotion
                     ? undefined
                     : { x: calloutX, y: calloutY }
                 }
-                className="relative z-30 mt-6 self-end lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/4"
+                className="relative z-20 mt-6 self-end lg:absolute lg:top-1/2 lg:right-0 lg:z-30 lg:mt-0 lg:-translate-y-1/4"
               >
                 <motion.a
                   href={activeSlide.rightCtaHref}
