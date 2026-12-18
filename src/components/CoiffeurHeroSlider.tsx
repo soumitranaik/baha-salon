@@ -55,7 +55,7 @@ const SLIDES: HeroSlide[] = [
   {
     kind: "editorial",
     id: "slide-coiffeur-women",
-    modelImage: "/images/salon/hero-model.png?v=8",
+    modelImage: "/images/salon/hero-model.png?v=10",
     modelAlt: "Editorial women's hair styling model at BAHA Unisex Salon",
     modelContainerClass: "w-[250px] sm:w-[310px] lg:w-[360px]",
     leftLine1: "FIND OUT OUR",

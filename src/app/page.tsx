@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { CoiffeurHeroSlider } from "@/components/CoiffeurHeroSlider";
+import { GoldStatsStrip } from "@/components/GoldStatsStrip";
 import { SalonVideoShowcase } from "@/components/SalonVideoShowcase";
 import { TestimonialsMarqueeGrid } from "@/components/TestimonialsMarqueeGrid";
 import { BookingModal } from "@/components/BookingModal";
@@ -30,6 +31,9 @@ export default function RootHomePage() {
       <main className="flex-1">
         {/* COIFFEUR-STYLE HERO SLIDER */}
         <CoiffeurHeroSlider onBookVisit={() => setIsBookingOpen(true)} />
+
+        {/* GOLDEN STATS STRIP */}
+        <GoldStatsStrip />
 
         {/* WIDESCREEN SALON VIDEO SHOWCASE */}
         <SalonVideoShowcase />
