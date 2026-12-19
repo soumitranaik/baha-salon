@@ -256,12 +256,12 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                     delay: 0.16,
                     ease: [0.22, 1, 0.36, 1],
                   }}
-                  className="relative"
+                  className="relative h-[320px] sm:h-[380px] lg:h-auto"
                 >
                   <img
                     src={activeSlide.modelImage}
                     alt={activeSlide.modelAlt}
-                    className="h-auto w-full object-contain [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)]"
+                    className="h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)] lg:h-auto"
                   />
                 </motion.div>
               </motion.div>

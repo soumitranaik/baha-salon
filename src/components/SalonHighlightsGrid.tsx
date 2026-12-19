@@ -14,8 +14,8 @@ interface HighlightCard {
 const HIGHLIGHTS: HighlightCard[] = [
   {
     id: "salon-tools",
-    eyebrow: "Pro Equipment",
-    title: "SALON TOOLS",
+    eyebrow: "Precision Instruments",
+    title: "PRECISION CRAFT",
     description:
       "Precision Japanese shears, cordless trimmers, and ultrasonic steamers maintained for clean, consistent results.",
     variant: "dark",
@@ -42,7 +42,7 @@ const HIGHLIGHTS: HighlightCard[] = [
   {
     id: "open-daily",
     eyebrow: "09:00 AM – 08:00 PM",
-    title: "OPEN 7 DAYS",
+    title: "OPEN ALL WEEK",
     description:
       "Open Monday through Sunday in Nandini Layout—book ahead online or walk in for everyday cuts and grooming.",
     variant: "gold",
@@ -66,8 +66,8 @@ const HIGHLIGHTS: HighlightCard[] = [
   },
   {
     id: "interior",
-    eyebrow: "Comfort Zone",
-    title: "INTERIOR",
+    eyebrow: "Wash & Styling Lounge",
+    title: "STUDIO AMBIENCE",
     description:
       "Spacious styling stations, illuminated mirrors, and a quiet reclining wash lounge built for unhurried care.",
     variant: "dark",
@@ -93,8 +93,8 @@ const HIGHLIGHTS: HighlightCard[] = [
   },
   {
     id: "pro-products",
-    eyebrow: "Styling Essentials",
-    title: "PRO PRODUCTS",
+    eyebrow: "Ammonia-Free Care",
+    title: "CURATED FORMULAS",
     description:
       "Formulated exclusively with L'Oréal INOA, Majirel, Matrix care, and formaldehyde-free smoothing systems.",
     variant: "gold",
@@ -119,7 +119,7 @@ const HIGHLIGHTS: HighlightCard[] = [
   {
     id: "hygienic-care",
     eyebrow: "Sanitised Stations",
-    title: "CLEAN FINISH",
+    title: "HYGIENIC RITUALS",
     description:
       "Fresh linens, sterilised instruments, and calm attention to detail from consultation through blow-dry.",
     variant: "dark",
@@ -144,8 +144,8 @@ const HIGHLIGHTS: HighlightCard[] = [
   },
   {
     id: "hair-experts",
-    eyebrow: "Certified",
-    title: "HAIR EXPERTS",
+    eyebrow: "Senior Practitioners",
+    title: "MASTER STYLISTS",
     description:
       "Experienced stylists, colourists, and skin therapists dedicated to results that hold effortlessly every day.",
     variant: "gold",
