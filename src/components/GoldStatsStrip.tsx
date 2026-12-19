@@ -22,7 +22,7 @@ export function GoldStatsStrip() {
   return (
     <section
       aria-label="BAHA Unisex Salon highlights"
-      className="border-y border-[#e6c86e]/40 bg-gradient-to-r from-[#b8943e] via-[#cfb05c] to-[#b8943e] py-10 text-[#0c0b08] sm:py-12"
+      className="bg-gradient-to-r from-[#b8943e] via-[#cfb05c] to-[#b8943e] py-10 text-[#0c0b08] sm:py-12"
     >
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 text-center sm:grid-cols-3">

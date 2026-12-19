@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { cn } from "@/lib/utils";
 
 interface UnifiedServiceCard {
   id: string;
@@ -9,8 +8,7 @@ interface UnifiedServiceCard {
   description: string;
   priceFrom: string;
   tag: string;
-  defaultImage: string;
-  hoverImage: string;
+  image: string;
 }
 
 const UNIFIED_SERVICES: UnifiedServiceCard[] = [
@@ -18,31 +16,28 @@ const UNIFIED_SERVICES: UnifiedServiceCard[] = [
     id: "haircuts",
     title: "Precision Haircuts",
     description:
-      "Tailored cuts and restyling for men and women, shaped around bone structure and daily styling.",
+      "Tailored cuts and restyling for men and women, shaped around bone structure.",
     priceFrom: "From ₹75",
     tag: "Men & Women",
-    defaultImage: "/images/salon/styling-floor.jpg",
-    hoverImage: "/images/salon/styling-chairs.jpg",
+    image: "/images/salon/styling-floor.jpg",
   },
   {
     id: "hair-colouring",
     title: "Hair Colouring & Balayage",
     description:
-      "Ammonia-free L'Oréal INOA, Majirel, root touch-ups, and dimensional colour applied by hand.",
+      "Ammonia-free L'Oréal INOA, Majirel, and dimensional colour applied by hand.",
     priceFrom: "From ₹150",
     tag: "Colour Studio",
-    defaultImage: "/images/salon/formulation-bar.jpg",
-    hoverImage: "/images/salon/apothecary-shelf.jpg",
+    image: "/images/salon/formulation-bar.jpg",
   },
   {
     id: "permanent-smoothing",
     title: "Nanoplastia & Keratin",
     description:
-      "Long-lasting formaldehyde-free smoothing and cysteine repair for frizz-free movement.",
+      "Long-lasting formaldehyde-free smoothing and cysteine repair for sleek movement.",
     priceFrom: "From ₹2,500",
     tag: "Permanent Care",
-    defaultImage: "/images/salon/styling-chairs.jpg",
-    hoverImage: "/images/salon/styling-mirrors.jpg",
+    image: "/images/salon/styling-chairs.jpg",
   },
   {
     id: "hair-spa-scalp",
@@ -51,48 +46,43 @@ const UNIFIED_SERVICES: UnifiedServiceCard[] = [
       "Deep-conditioning botanical infusions and relaxing wash-lounge scalp rituals.",
     priceFrom: "From ₹800",
     tag: "Wash Lounge",
-    defaultImage: "/images/salon/wash-lounge.jpg",
-    hoverImage: "/images/salon/hero-wash.jpg",
+    image: "/images/salon/wash-lounge.jpg",
   },
   {
     id: "facials",
     title: "Signature Facials",
     description:
-      "Deep cleanse, ultrasonic exfoliation, and glow facials tailored to your skin barrier.",
+      "Deep cleanse, ultrasonic exfoliation, and glow facials tailored to your skin.",
     priceFrom: "From ₹699",
     tag: "Skin Care",
-    defaultImage: "/images/salon/hero-steamer.jpg",
-    hoverImage: "/images/gallery/gallery-1.jpg",
+    image: "/images/salon/hero-steamer.jpg",
   },
   {
     id: "d-tan",
     title: "D-Tan & Brightening",
     description:
-      "Targeted de-tan treatments to lift sun dullness, even tone, and refresh tired skin.",
+      "Targeted de-tan treatments to lift sun dullness, even tone, and refresh skin.",
     priceFrom: "From ₹250",
     tag: "Men & Women",
-    defaultImage: "/images/gallery/gallery-1.jpg",
-    hoverImage: "/images/salon/hero-steamer.jpg",
+    image: "/images/gallery/gallery-1.jpg",
   },
   {
     id: "beard-grooming",
     title: "Beard Styling & Grooming",
     description:
-      "Sharp beard sculpting, clean tapers, and warm-towel grooming with precision clippers.",
+      "Sharp beard sculpting, clean tapers, and warm-towel grooming with precision tools.",
     priceFrom: "From ₹100",
     tag: "Men's Grooming",
-    defaultImage: "/images/gallery/gallery-5.jpg",
-    hoverImage: "/images/salon/styling-mirrors.jpg",
+    image: "/images/gallery/gallery-5.jpg",
   },
   {
     id: "threading-waxing",
     title: "Threading & Facial Wax",
     description:
-      "Gentle, precise brow shaping, threading, and soothing facial waxing for a clean finish.",
+      "Gentle, precise brow shaping, threading, and soothing facial waxing.",
     priceFrom: "From ₹40",
     tag: "Detail Care",
-    defaultImage: "/images/salon/hero-lounge.jpg",
-    hoverImage: "/images/salon/about-welcome.jpg",
+    image: "/images/salon/hero-lounge.jpg",
   },
 ];
 
@@ -125,62 +115,59 @@ export function UnifiedServicesCards({
           </p>
         </div>
 
-        {/* 4-Column Background Overlay Cards Grid */}
+        {/* 4-Column Classic Image + Gold Card Grid */}
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {UNIFIED_SERVICES.map((service) => (
-            <div key={service.id} className="w-full">
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={onBookService}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    onBookService?.();
-                  }
-                }}
-                style={
-                  {
-                    "--card-bg": `url('${service.defaultImage}')`,
-                    "--card-hover-bg": `url('${service.hoverImage}')`,
-                  } as React.CSSProperties
+            <article
+              key={service.id}
+              role="button"
+              tabIndex={0}
+              onClick={onBookService}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  onBookService?.();
                 }
-                className={cn(
-                  "group relative card mx-auto flex h-96 w-full cursor-pointer flex-col justify-between overflow-hidden rounded-sm border border-[var(--s-gold)]/25 p-5 shadow-lg shadow-black/50",
-                  "bg-[image:var(--card-bg)] bg-cover bg-center",
-                  "before:fixed before:inset-0 before:z-[-1] before:bg-[image:var(--card-hover-bg)] before:opacity-0",
-                  "hover:bg-[image:var(--card-hover-bg)]",
-                  "after:pointer-events-none after:absolute after:inset-0 after:bg-[#09090b] after:opacity-30 after:transition-opacity after:duration-300 hover:after:opacity-70",
-                  "transition-all duration-500"
-                )}
-              >
-                {/* Persistent bottom readability scrim */}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#09090b]/95 via-[#09090b]/55 to-transparent" />
+              }}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-sm border border-[var(--s-gold)]/40 bg-[var(--s-gold)] text-[#09090b] shadow-xl shadow-black/50 transition-transform duration-300 hover:-translate-y-1"
+            >
+              {/* Top Photo */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111114]">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
 
-                {/* Top Price & Tag Pill */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="rounded-sm border border-[var(--s-gold)]/35 bg-[#09090b]/80 px-2.5 py-1 text-[11px] font-medium tracking-[0.08em] text-[#f5f2eb] backdrop-blur-xs">
-                    {service.priceFrom}
-                  </span>
-                  <span className="text-[11px] font-medium tracking-[0.1em] text-[#f5f2eb]/90 uppercase drop-shadow-xs">
-                    {service.tag}
-                  </span>
-                </div>
-
-                {/* Bottom Title & Description */}
-                <div className="text relative z-10">
-                  <h3 className="font-serif text-2xl leading-snug font-medium text-[#f5f2eb]">
+              {/* Bottom Gold Content */}
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <h3 className="font-serif text-xl font-medium tracking-tight text-[#0c0b08]">
                     {service.title}
                   </h3>
-                  <p className="my-3 text-sm leading-relaxed text-[#f5f2eb]/85">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#221a08]">
                     {service.description}
                   </p>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.12em] text-[var(--s-gold-on-dark)] uppercase transition-transform duration-300 group-hover:translate-x-1">
-                    Book <span>→</span>
+                </div>
+
+                {/* Footer Row */}
+                <div className="mt-5 flex items-end justify-between border-t border-[#0c0b08]/15 pt-3.5">
+                  <div>
+                    <div className="font-serif text-base font-semibold text-[#0c0b08]">
+                      {service.priceFrom}
+                    </div>
+                    <div className="text-[10px] font-medium tracking-[0.12em] text-[#2c2208] uppercase">
+                      {service.tag}
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-[0.06em] text-[#0c0b08] transition-transform duration-300 group-hover:translate-x-1">
+                    Book <span aria-hidden="true">→</span>
                   </span>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 

@@ -88,7 +88,6 @@ interface CoiffeurHeroSliderProps {
 
 export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const prefersReducedMotion = useReducedMotion();
 
   // Subtle multi-depth mouse parallax for Slide 1 (Slider Revolution feel)
@@ -105,12 +104,12 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
   const calloutY = useTransform(smoothY, [-1, 1], [8, -8]);
 
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (prefersReducedMotion) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % SLIDES.length);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [isPaused, prefersReducedMotion]);
+  }, [prefersReducedMotion]);
 
   const activeSlide = SLIDES[activeIndex];
 
@@ -124,7 +123,6 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
   }
 
   function handleMouseLeave() {
-    setIsPaused(false);
     rawMouseX.set(0);
     rawMouseY.set(0);
   }
@@ -140,7 +138,6 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
   return (
     <section
       aria-label="Featured salon showcase"
-      onMouseEnter={() => setIsPaused(true)}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative -mt-20 flex min-h-[92vh] w-full flex-col justify-between overflow-hidden bg-[#09090b] pt-24 pb-8"
@@ -558,14 +555,13 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                   >
                     {isCurrent && (
                       <motion.span
-                        key={`${slide.id}-bar-${isPaused}`}
+                        key={slide.id}
                         initial={{ scaleX: 0 }}
                         animate={{ scaleX: 1 }}
                         transition={{
-                          duration:
-                            isPaused || prefersReducedMotion
-                              ? 0
-                              : SLIDE_DURATION_MS / 1000,
+                          duration: prefersReducedMotion
+                            ? 0
+                            : SLIDE_DURATION_MS / 1000,
                           ease: "linear",
                         }}
                         className="absolute inset-0 origin-left bg-[var(--s-gold)]"

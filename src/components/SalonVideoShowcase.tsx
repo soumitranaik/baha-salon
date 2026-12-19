@@ -21,7 +21,7 @@ export function SalonVideoShowcase() {
   return (
     <section
       aria-label="BAHA Unisex Salon showcase film"
-      className="relative w-full overflow-hidden border-t border-[var(--s-line)] bg-[#09090b]"
+      className="relative w-full overflow-hidden bg-[#09090b]"
     >
       <div className="relative aspect-[16/9] max-h-[82vh] w-full overflow-hidden bg-[#09090b]">
         <video
