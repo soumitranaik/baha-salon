@@ -116,8 +116,8 @@ export function UnifiedServicesCards({
           </p>
         </div>
 
-        {/* 4-Column Classic Image + Gold Card Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* 4-Column Classic Image + Gold Card Grid (2-Column on Mobile) */}
+        <div className="mt-12 grid grid-cols-2 gap-3.5 sm:gap-6 lg:grid-cols-4">
           {UNIFIED_SERVICES.map((service) => (
             <article
               key={service.id}
@@ -138,33 +138,33 @@ export function UnifiedServicesCards({
                   src={service.image}
                   alt={service.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 
               {/* Bottom Gold Content */}
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-5">
                 <div>
-                  <h3 className="font-serif text-xl font-medium tracking-tight text-[#0c0b08]">
+                  <h3 className="font-serif text-base leading-snug font-medium tracking-tight text-[#0c0b08] sm:text-xl">
                     {service.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#221a08]">
+                  <p className="mt-1.5 hidden text-xs leading-relaxed text-[#221a08] sm:block">
                     {service.description}
                   </p>
                 </div>
 
                 {/* Footer Row */}
-                <div className="mt-5 flex items-end justify-between border-t border-[#0c0b08]/15 pt-3.5">
+                <div className="mt-3.5 flex items-end justify-between border-t border-[#0c0b08]/15 pt-2.5 sm:mt-5 sm:pt-3.5">
                   <div>
-                    <div className="font-serif text-base font-semibold text-[#0c0b08]">
+                    <div className="font-serif text-sm font-semibold text-[#0c0b08] sm:text-base">
                       {service.priceFrom}
                     </div>
-                    <div className="text-[10px] font-medium tracking-[0.12em] text-[#2c2208] uppercase">
+                    <div className="text-[9px] font-medium tracking-[0.1em] text-[#2c2208] uppercase sm:text-[10px] sm:tracking-[0.12em]">
                       {service.tag}
                     </div>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold tracking-[0.06em] text-[#0c0b08] transition-transform duration-300 group-hover:translate-x-1">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.06em] text-[#0c0b08] transition-transform duration-300 group-hover:translate-x-1 sm:text-xs">
                     Book <span aria-hidden="true">→</span>
                   </span>
                 </div>
