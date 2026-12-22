@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   AnimatePresence,
   motion,
@@ -88,6 +89,7 @@ interface CoiffeurHeroSliderProps {
 
 export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   // Subtle multi-depth mouse parallax for Slide 1 (Slider Revolution feel)
@@ -109,7 +111,7 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
       setActiveIndex((prev) => (prev + 1) % SLIDES.length);
     }, SLIDE_DURATION_MS);
     return () => clearInterval(timer);
-  }, [prefersReducedMotion]);
+  }, [activeIndex, prefersReducedMotion]);
 
   const activeSlide = SLIDES[activeIndex];
 
@@ -135,12 +137,40 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
     setActiveIndex((prev) => (prev + 1) % SLIDES.length);
   }
 
+  function handleTouchStart(e: React.TouchEvent<HTMLElement>) {
+    if (e.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  }
+
+  function handleTouchEnd(e: React.TouchEvent<HTMLElement>) {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || e.changedTouches.length === 0) return;
+
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+
+    // Require an intentional horizontal swipe so vertical page scrolling isn't hijacked
+    if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
+
+    if (dx < 0) {
+      goNext();
+    } else {
+      goPrev();
+    }
+  }
+
   return (
     <section
       aria-label="Featured salon showcase"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative -mt-20 flex min-h-[92vh] w-full flex-col justify-between overflow-hidden bg-[#09090b] pt-24 pb-8"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      className="relative -mt-20 flex min-h-[92vh] w-full touch-pan-y flex-col justify-between overflow-hidden bg-[#09090b] pt-24 pb-8"
     >
       {/* Background: Subtle studio radial glow for editorial slide, or Ken Burns photo for interior slides */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -178,10 +208,12 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
               }
               className="absolute inset-0"
             >
-              <img
+              <Image
                 src={activeSlide.image}
                 alt={activeSlide.alt}
-                className="h-full w-full object-cover"
+                fill
+                sizes="100vw"
+                className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-[#09090b]/92 via-[#09090b]/68 to-[#09090b]/35" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-transparent to-[#09090b]/55" />
@@ -221,10 +253,13 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                     ease: [0.22, 1, 0.36, 1],
                   }}
                 >
-                  <img
+                  <Image
                     src="/images/baha-logo.png?v=2"
                     alt="BAHA Unisex Salon"
-                    className="mx-auto w-[300px] object-contain sm:w-[440px] lg:w-[540px]"
+                    width={540}
+                    height={240}
+                    preload
+                    className="mx-auto h-auto w-[300px] object-contain sm:w-[440px] lg:w-[540px]"
                   />
                 </motion.div>
               </motion.div>
@@ -258,9 +293,12 @@ export function CoiffeurHeroSlider({ onBookVisit }: CoiffeurHeroSliderProps) {
                   }}
                   className="relative h-[320px] sm:h-[380px] lg:h-auto"
                 >
-                  <img
+                  <Image
                     src={activeSlide.modelImage}
                     alt={activeSlide.modelAlt}
+                    width={500}
+                    height={650}
+                    preload
                     className="h-full w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)] lg:h-auto"
                   />
                 </motion.div>

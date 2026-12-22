@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { CoiffeurHeroSlider } from "@/components/CoiffeurHeroSlider";
 import { GoldStatsStrip } from "@/components/GoldStatsStrip";
@@ -76,9 +77,11 @@ export default function RootHomePage() {
             {/* Brand & Address */}
             <div className="md:col-span-5">
               <div className="inline-block rounded-sm border border-[var(--s-line-strong)] bg-[var(--s-card)] px-4 py-2.5">
-                <img
+                <Image
                   src="/images/baha-logo.png?v=2"
                   alt={SALON_INFO.name}
+                  width={200}
+                  height={60}
                   className="h-14 w-auto object-contain"
                 />
               </div>

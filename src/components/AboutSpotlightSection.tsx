@@ -1,6 +1,7 @@
 "use client";
 
 import { SALON_INFO } from "@/data/salon";
+import Image from "next/image";
 
 interface AboutSpotlightSectionProps {
   onBookVisit: () => void;
@@ -20,10 +21,12 @@ export function AboutSpotlightSection({
           {/* Left: Vertical Pill/Arch Framed Salon Photo (semicircular top/bottom, straight sides) */}
           <div className="flex justify-center lg:col-span-6">
             <div className="relative aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-full bg-[#111114] shadow-2xl shadow-black/70">
-              <img
+              <Image
                 src="/images/salon/about-welcome.jpg"
                 alt="BAHA Unisex Salon reception and studio interior in Nandini Layout"
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 1024px) 90vw, 460px"
+                className="object-cover"
               />
             </div>
           </div>

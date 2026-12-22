@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 interface NavbarProps {
@@ -31,9 +32,12 @@ export function Navbar({ selectedCount, onOpenBooking }: NavbarProps) {
             href="/home"
             className="inline-flex items-center px-1 py-0.5 transition-opacity hover:opacity-90 focus:outline-none"
           >
-            <img
+            <Image
               src="/images/baha-logo.png?v=2"
               alt="BAHA Unisex Salon"
+              width={160}
+              height={48}
+              preload
               className="h-8 w-auto object-contain sm:h-9"
             />
           </a>
